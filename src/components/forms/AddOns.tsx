@@ -11,7 +11,7 @@ import {
 
 function AddOns({ form, next, prev }) {
   return (
-    <div className="flex flex-col gap-14">
+    <div className="flex flex-col justify-between h-100">
       <FieldGroup>
         <form.Field
           name="name"

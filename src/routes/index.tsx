@@ -21,6 +21,8 @@ const formSchema = z.object({
     .min(1, 'This field is required')
     .min(5, 'Must input your real phone Number')
     .max(20, 'Please recheck your phone Number'),
+  plan: z.enum(['arcade', 'advanced', 'pro']),
+  monthly: z.boolean(),
 })
 
 export const Route = createFileRoute('/')({
@@ -36,8 +38,10 @@ function RouteComponent() {
   const form = useForm({
     defaultValues: {
       name: 'spidergwin',
-      email: '',
-      phoneNo: '',
+      email: 'gwin@gwin.com ',
+      phoneNo: '+234 xxxx xxx xxxx',
+      plan: 'advanced',
+      monthly: true,
     },
     validators: {
       onBlur: formSchema,
@@ -51,7 +55,7 @@ function RouteComponent() {
 
   return (
     <div className="flex gap-16 md:max-h-210 md:h-screen md:w-screen md:max-w-400  border-purple-500 border-2 max-lg:flex-col p-4">
-      <div className="lg:w-sm max-lg:w-full overflow-hidden rounded-md border-2  relative  border-red-500">
+      <div className="lg:w-sm max-lg:w-full overflow-hidden rounded-md relative">
         <SideBar />
         <div className="flex lg:flex-col max-lg:items-center lg:items-start p-10 lg:gap-6 max-lg:justify-center">
           {formData.map(({ id, stepLabel, label }) => (
